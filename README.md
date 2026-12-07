@@ -153,9 +153,10 @@ git push -u origin main
 1. Netlify → **Add new site** → **Import an existing project** → **GitHub**.
 2. Install/authorize the **Netlify GitHub App** for `Aperture-Science-Labs`, granting
    access to `francisgaragedoors` only. The repo is private, so this step is required.
-   Installing an app on an organization normally needs an **organization owner**. This
-   account is a member with admin rights on the repo; if GitHub says you cannot install
-   the app, an org owner must approve it once.
+   Installing an app on an organization normally needs an **organization owner**. The
+   owner of `Aperture-Science-Labs` is `kyle-francis`; sign in to Netlify with that GitHub
+   account for this step. The `aperture-labs-glados` account is a member with admin rights
+   on the repo, which is enough to push but not to install an org-wide app.
 3. Build command: leave **blank**. Publish directory: `.` (already set in `netlify.toml`).
 4. Click **Deploy**. The site gets a `*.netlify.app` URL first.
 5. Test the home page, `/nashville/`, and the form on that URL. Leave the custom domain
