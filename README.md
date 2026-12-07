@@ -117,35 +117,45 @@ Either way, test a real submission before pointing the domain at the site.
 Deploying from a repository means the live site always matches the latest commit: edit,
 commit, push, and the host rebuilds automatically. No manual re-uploading.
 
-### 1. Create the repository under your organization
+**This repository:** <https://github.com/Aperture-Science-Labs/francisgaragedoors>
+(branch `main`, private).
 
-Suggested repo name: `francisgaragedoors` (private is fine for a Netlify deploy).
+### 1. Repository status
+
+The repo and first commit are already in place. To clone it on another machine:
+
+```powershell
+git clone https://github.com/Aperture-Science-Labs/francisgaragedoors.git
+```
+
+If you ever need to create it from scratch again:
 
 **With GitHub CLI** (after `gh auth login`):
 
 ```powershell
-gh repo create <YOUR-ORG>/francisgaragedoors --private --source=. --remote=origin --push
+gh repo create Aperture-Science-Labs/francisgaragedoors --private --source=. --remote=origin --push
 ```
 
 **Or in the browser:**
 
-1. Open `https://github.com/organizations/<YOUR-ORG>/repositories/new`.
+1. Open `https://github.com/organizations/Aperture-Science-Labs/repositories/new`.
 2. Name it `francisgaragedoors`, choose **Private**, and do **not** initialize it with a
    README, license, or `.gitignore` (this folder already has one).
 3. Connect and push the local commit:
 
 ```powershell
-git remote add origin https://github.com/<YOUR-ORG>/francisgaragedoors.git
+git remote add origin https://github.com/Aperture-Science-Labs/francisgaragedoors.git
 git push -u origin main
 ```
-
-The first push opens Git Credential Manager in your browser. Sign in with an account that
-has permission to create repositories in the organization.
 
 ### 2. Connect Netlify to the repository
 
 1. Netlify → **Add new site** → **Import an existing project** → **GitHub**.
-2. Authorize Netlify for the organization if prompted, then select the repo.
+2. Install/authorize the **Netlify GitHub App** for `Aperture-Science-Labs`, granting
+   access to `francisgaragedoors` only. The repo is private, so this step is required.
+   Installing an app on an organization normally needs an **organization owner**. This
+   account is a member with admin rights on the repo; if GitHub says you cannot install
+   the app, an org owner must approve it once.
 3. Build command: leave **blank**. Publish directory: `.` (already set in `netlify.toml`).
 4. Click **Deploy**. The site gets a `*.netlify.app` URL first.
 5. Test the home page, `/nashville/`, and the form on that URL. Leave the custom domain
