@@ -86,12 +86,12 @@ compete with each other; a small number of strong ones do not.
 |---|---|---|
 | **Nashville phone** | Home, Nashville page, 404, JSON-LD, `tel:` links | Set to **(615) 549-7098**. |
 | **Marietta phone** | `marietta/index.html` only | Set to **(678) 631-9295**. |
-| **hello@francisgaragedoors.com** | All three pages, JSON-LD | Create the mailbox or change it. |
-| **License details** | Footer legal line on all pages | Requirements differ between Tennessee and Georgia. Add real details only when current. |
+| **hello@francisgaragedoors.com** | All three pages, JSON-LD | Mailgun already receives mail for the domain (MX → `mxa`/`mxb.mailgun.org`). A route forwarding this address to a real inbox still has to be created — see *Contact email* below. |
+| **License details** | Footer legal line on all pages | Deliberately left neutral: no license number and no claim of Georgia coverage. Add real, current details only when confirmed. |
 | **Hours** | Quote panels, footer | Currently Mon–Fri 7–6, Sat 8–2, Sun closed. |
 | **Warranty language** | Home value list, hero | "Workmanship guaranteed" is a claim — make sure your terms back it up. |
 | **Service list & cities** | Home + both city pages | Keep only what you actually offer and cover. |
-| **Form endpoint** | All three quote forms | See below. Until wired, the form shows a confirmation saying nothing was sent. |
+| **Form endpoint** | All three quote forms | Intentionally still `REPLACE_ME`. The form shows a confirmation that says nothing was sent. See below. |
 
 **Both phone numbers are live:** `(615) 549-7098` for Nashville (home page, Nashville
 page, 404, JSON-LD, `tel:` links) and `(678) 631-9295` for Marietta (Marietta page,
@@ -99,7 +99,31 @@ JSON-LD, `tel:` links).
 
 ## Wire up the quote form
 
-The forms are plain HTML with `action="https://formspree.io/f/REPLACE_ME"`. Pick one:
+**Status: deliberately not connected.** The forms are plain HTML with
+`action="https://formspree.io/f/REPLACE_ME"`. While `REPLACE_ME` is present, `main.js`
+intercepts the submit and shows an honest message: nothing was sent, call or email
+instead. That is the intended behaviour for now — phone and email are the live contact
+paths. When you want form leads, pick one of the options below.
+
+### Contact email
+
+`hello@francisgaragedoors.com` is used on every page and in the JSON-LD. The domain's
+MX records already point at Mailgun, so inbound mail to it is accepted; what's missing is
+a Mailgun route that forwards it somewhere real.
+
+1. In Mailgun, open **Receiving → Routes → Create route**.
+2. Expression: `match_recipient("hello@francisgaragedoors.com")`.
+3. Action: `forward("you@your-real-inbox.com")` (add `store()` too if you want a copy).
+4. Send a test message and confirm it arrives.
+
+Once that works, nothing on the site needs to change — the address is already correct.
+
+Optional hardening: there is no DMARC record yet. A starter record such as
+`_dmarc` TXT `v=DMARC1; p=none; rua=mailto:hello@francisgaragedoors.com` lets you watch
+reports before tightening the policy. DKIM is present at `pic._domainkey` and SPF at the
+apex (`v=spf1 include:mailgun.org ~all`).
+
+### Form options
 
 ### Option A — Formspree (works on any host)
 
@@ -269,12 +293,13 @@ tracking script that also affects the form, retest the form afterward.
 
 - [x] Nashville phone number replaced on home, Nashville, 404, and JSON-LD
 - [x] Marietta phone number replaced on `marietta/index.html`
-- [ ] Real email and current license/insurance details in place
-- [ ] Form endpoint replaced and a live test submission received
-- [ ] `/nashville/` and `/marietta/` load directly; home ↔ city links work
+- [x] Licensing wording deliberately neutral — no license number, no GA coverage claim
+- [ ] `hello@` Mailgun route created and a test forward received
+- [ ] `/nashville/` and `/marietta/` load directly; home ↔ city links work (verified over HTTP)
 - [ ] Nashville ↔ Marietta cross-links work
+- [ ] HTTPS enforced on the apex and `www`, certificate issued by GitHub
 - [ ] All `mailto:` and `tel:` links work on a phone
 - [ ] Photos added and compressed (if using any)
-- [ ] Privacy policy linked in the footer before collecting form submissions
+- [ ] Privacy policy added and linked before the quote form is connected
 - [ ] Google Search Console + sitemap submitted
 - [ ] Address and claims reviewed for accuracy in both TN and GA
