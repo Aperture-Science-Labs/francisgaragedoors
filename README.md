@@ -35,7 +35,8 @@ francisgaragedoors/
 │  └─ img/                 Empty — add real photos here
 ├─ robots.txt
 ├─ sitemap.xml
-├─ netlify.toml            Netlify config (publish root, security headers)
+├─ CNAME                   GitHub Pages custom domain (francisgaragedoors.com)
+├─ netlify.toml            Optional Netlify config (publish root, security headers)
 ├─ .nojekyll               Keeps GitHub Pages from running Jekyll
 ├─ .gitignore / .gitattributes
 ├─ preview.ps1             Local preview server
@@ -112,100 +113,66 @@ normally. Formspree emails you each request.
 
 Either way, test a real submission before pointing the domain at the site.
 
-## Deploy from Git (recommended)
+## Deploy from Git (GitHub Pages)
 
-Deploying from a repository means the live site always matches the latest commit: edit,
-commit, push, and the host rebuilds automatically. No manual re-uploading.
+The live site is published from this repository with GitHub Pages. Every push to `main`
+rebuilds it in about a minute — no build step and no Netlify account.
 
-**This repository:** <https://github.com/Aperture-Science-Labs/francisgaragedoors>
-(branch `main`, private).
+**Repository:** <https://github.com/Aperture-Science-Labs/francisgaragedoors>  
+**Pages preview:** <https://aperture-science-labs.github.io/francisgaragedoors/>  
+**Production:** <https://francisgaragedoors.com/>
 
-### 1. Repository status
+### Current Pages setup
 
-The repo and first commit are already in place. To clone it on another machine:
+- Source: `main` branch, `/` (repository root)
+- `.nojekyll` stops Jekyll from processing the static files
+- `404.html` is the custom not-found page
+- `CNAME` sets the custom domain to `francisgaragedoors.com`
+- The repository is public, which is what makes Pages free on GitHub Free for
+  organizations
+
+If Pages is ever disabled, re-enable it at **Settings → Pages → Deploy from a branch →
+`main` / `/ (root)`**. Organization owners must also allow public Pages under
+**Organization Settings → Member privileges → Pages creation → Public**.
+
+To clone the repo on another machine:
 
 ```powershell
 git clone https://github.com/Aperture-Science-Labs/francisgaragedoors.git
 ```
 
-If you ever need to create it from scratch again:
+### Point the Squarespace domain at GitHub Pages
 
-**With GitHub CLI** (after `gh auth login`):
+DNS stays at Squarespace. Change only the web records; keep the nameservers and every
+Mailgun record.
 
-```powershell
-gh repo create Aperture-Science-Labs/francisgaragedoors --private --source=. --remote=origin --push
-```
-
-**Or in the browser:**
-
-1. Open `https://github.com/organizations/Aperture-Science-Labs/repositories/new`.
-2. Name it `francisgaragedoors`, choose **Private**, and do **not** initialize it with a
-   README, license, or `.gitignore` (this folder already has one).
-3. Connect and push the local commit:
-
-```powershell
-git remote add origin https://github.com/Aperture-Science-Labs/francisgaragedoors.git
-git push -u origin main
-```
-
-### 2. Connect Netlify to the repository
-
-1. Netlify → **Add new site** → **Import an existing project** → **GitHub**.
-2. Install/authorize the **Netlify GitHub App** for `Aperture-Science-Labs`, granting
-   access to `francisgaragedoors` only. The repo is private, so this step is required.
-   Installing an app on an organization normally needs an **organization owner**. The
-   owner of `Aperture-Science-Labs` is `kyle-francis`; sign in to Netlify with that GitHub
-   account for this step. The `aperture-labs-glados` account is a member with admin rights
-   on the repo, which is enough to push but not to install an org-wide app.
-3. Build command: leave **blank**. Publish directory: `.` (already set in `netlify.toml`).
-4. Click **Deploy**. The site gets a `*.netlify.app` URL first.
-5. Test the home page, `/nashville/`, and the form on that URL. Leave the custom domain
-   for the next step.
-
-Every push to `main` triggers a new deploy. Pull requests get deploy previews, and the
-**Deploys** tab can roll back to any earlier commit.
-
-### 3. Point the Squarespace domain at Netlify
-
-The domain and DNS stay at Squarespace; Netlify only needs two web records changed.
-**Do not change the nameservers.** As of 7 Dec 2026 this domain also has Mailgun MX and
-SPF records — moving all DNS to Netlify would break email unless those records are
-recreated first.
-
-Current DNS (for rollback):
+Current values (for rollback):
 
 ```
-Nameservers:  ns-cloud-b1..b4.googledomains.com  (Squarespace-managed)
-Apex A:       198.49.23.145
-www CNAME:    ext-sq.squarespace.com
-MX:           mxa.mailgun.org / mxb.mailgun.org
-TXT:          v=spf1 include:mailgun.org ~all
+Apex A:     198.49.23.145
+www CNAME:  ext-sq.squarespace.com
+MX:         mxa.mailgun.org / mxb.mailgun.org
+TXT:        v=spf1 include:mailgun.org ~all
 ```
 
-1. In Netlify: **Domain management** → **Add a domain** → `francisgaragedoors.com`.
-   Choose **external DNS** (not Netlify DNS). Netlify displays the exact records; do not
-   copy values from a blog post, because they can change. Typically:
-   - `A` record for `@` → `75.2.60.5`
-   - `CNAME` for `www` → `<your-site>.netlify.app`
-   - Sometimes a `TXT` record named `NETLIFY` for domain verification — add it if shown.
-2. In Squarespace: **Domains** → `francisgaragedoors.com` → **DNS Settings**.
-3. Delete or disable **only** the apex `A` record and the `www` `CNAME` above. If they
-   are locked as Squarespace site presets, disconnect the domain from the Squarespace
-   site first so the records become editable.
-4. Add the Netlify records exactly as shown. Leave every `MX`, `TXT`, DKIM, and Mailgun
-   record untouched.
-5. Wait for DNS propagation (often minutes, up to 24–48 hours).
-6. Netlify → **Domain management** → **HTTPS** → **Verify DNS configuration**, then
-   provision the certificate. Turn on **Force HTTPS**.
-7. Pick one primary host (`www` or the apex) and let Netlify redirect the other.
+At **Squarespace → Domains → francisgaragedoors.com → DNS Settings**:
 
-If Squarespace currently hosts a live site on this domain, changing these records takes
-it offline. Do the switch only after the Netlify URL is tested.
+1. Remove the apex `A` record pointing to `198.49.23.145`.
+2. Add four apex `A` records:
+   - `185.199.108.153`
+   - `185.199.109.153`
+   - `185.199.110.153`
+   - `185.199.111.153`
+3. Change the `www` `CNAME` from `ext-sq.squarespace.com` to
+   `aperture-science-labs.github.io`.
+4. Leave every `MX`, `TXT`, DKIM, and Mailgun record untouched.
+5. Wait for DNS to propagate, then open **GitHub → Settings → Pages** and enable
+   **Enforce HTTPS** once the certificate is issued.
 
-If you ever move to Netlify DNS, first recreate the Mailgun `MX`, SPF, and DKIM records
-inside Netlify — otherwise mail to the domain can stop.
+If the web records are locked as Squarespace site presets, disconnect the domain from the
+Squarespace site first so they become editable.
 
-### 4. Day-to-day workflow
+### Day-to-day workflow
 
 ```powershell
 git add .
@@ -213,25 +180,14 @@ git commit -m "Update Nashville FAQ"
 git push
 ```
 
-That is the whole loop. Netlify deploys in about a minute.
+That is the whole loop. GitHub Pages deploys in about a minute.
 
-### Netlify Drop (quick preview, no Git)
+### Alternative hosts
 
-1. Go to [app.netlify.com/drop](https://app.netlify.com/drop).
-2. Drag the whole `francisgaragedoors` folder onto the page.
-3. Confirm `/nashville/` loads and the form works on the temporary URL.
-
-Good for a quick look, but it does not update when the repo changes.
-
-### Other hosts from the same repository
-
-- **Cloudflare Pages:** connect the GitHub repo, framework **None**, build command blank,
-  output directory `/`. HTTPS and custom domains are handled in the dashboard.
-- **Vercel:** import the repo, framework **Other**, build command blank, output `.`.
-- **GitHub Pages:** works from the repo root. Pages on a **private** repo requires a paid
-  GitHub plan; otherwise the repo must be public. Settings → Pages → *Deploy from a
-  branch* → `main` / `/ (root)`. `.nojekyll` is included. A custom apex domain needs
-  GitHub's A records plus a `www` CNAME.
+- **Netlify:** public repos deploy free; organization-owned private repos require Pro
+  ($20/month). Build command blank, publish directory `.`.
+- **Cloudflare Pages:** free with private repos, but an apex custom domain requires moving
+  the domain to Cloudflare DNS. Recreate the Mailgun records first.
 - **Traditional hosting / cPanel:** upload the repo contents to `public_html`, or clone
   the repo there and pull on each change.
 
