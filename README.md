@@ -1,8 +1,8 @@
 # Francis Garage Doors — template site
 
-A fast, dependency-free marketing site for **francisgaragedoors.com** with a dedicated
-**`/nashville/`** landing page. Plain HTML, CSS, and a little JavaScript — no build step,
-no framework, no server runtime required.
+A fast, dependency-free marketing site for **francisgaragedoors.com** with dedicated
+**`/nashville/`** and **`/marietta/`** landing pages. Plain HTML, CSS, and a little
+JavaScript — no build step, no framework, no server runtime required.
 
 ## Preview it
 
@@ -14,11 +14,11 @@ cd C:\Users\kfran\francisgaragedoors
 powershell -ExecutionPolicy Bypass -File .\preview.ps1
 ```
 
-It opens **http://localhost:4173/** and serves `/nashville/` the same way a real host will.
-Use `-Port 8080` if 4173 is busy, or `-NoBrowser` to skip opening a window.
+It opens **http://localhost:4173/** and serves `/nashville/` and `/marietta/` the same way
+a real host will. Use `-Port 8080` if 4173 is busy, or `-NoBrowser` to skip opening a window.
 
 You can also just double-click `index.html`, but a local server is better: it tests the
-clean `/nashville/` route and avoids browser restrictions on file paths.
+clean city routes and avoids browser restrictions on file paths.
 
 ## What's included
 
@@ -27,6 +27,8 @@ francisgaragedoors/
 ├─ index.html              Home page (services, process, FAQ, quote form)
 ├─ nashville/
 │  └─ index.html           /nashville/ landing page (local copy, local FAQ, local schema)
+├─ marietta/
+│  └─ index.html           /marietta/ landing page (local copy, local FAQ, local schema)
 ├─ 404.html                Custom not-found page
 ├─ assets/
 │  ├─ css/styles.css       All styling, responsive + reduced-motion support
@@ -46,50 +48,52 @@ francisgaragedoors/
 The hero "door" is drawn with CSS, so the site looks complete before you have photos.
 Swap in real job photos when you have them (see below).
 
-## The `/nashville` endpoint
+## City pages
 
-The route is a real folder with an `index.html`:
+Each route is a real folder with an `index.html`:
 
 ```
 /nashville/  →  nashville/index.html
+/marietta/   →  marietta/index.html
 ```
 
-Every common static host (Netlify, Cloudflare Pages, Vercel, GitHub Pages, Apache,
+Every common static host (GitHub Pages, Netlify, Cloudflare Pages, Vercel, Apache,
 nginx) resolves that automatically. Most hosts redirect `/nashville` to `/nashville/`
-with a 301, which is the canonical form used in the page's `<link rel="canonical">`
-and in `sitemap.xml`.
+with a 301, which is the canonical form used in each page's `<link rel="canonical">`
+and in `sitemap.xml`. The same applies to `/marietta`.
 
-If you specifically need `/nashville` with **no** trailing slash, set `trailingSlash: false`
-on Vercel or enable "Pretty URLs" on Netlify. Either form works for visitors and search.
+If you specifically need a city route with **no** trailing slash, set
+`trailingSlash: false` on Vercel or enable "Pretty URLs" on Netlify. Either form works
+for visitors and search.
 
 ### Adding another city later
 
-1. Duplicate the `nashville` folder and rename it (e.g. `hendersonville`).
+1. Duplicate the closest city folder (for example `marietta`) and rename it.
 2. In the copy, update:
    - `<title>` and `<meta name="description">`
    - `<link rel="canonical">` and `og:url`
    - the hero copy, neighborhood list, local FAQ, and both JSON-LD blocks
-   - the visible breadcrumb
-3. Add the city to the home page service-area section and footer.
-4. Add its URL to `sitemap.xml`.
+   - the visible breadcrumb and the city dropdown in the quote form
+3. Add the city to the home page service-area cards/chips and the footer.
+4. Add its URL to `sitemap.xml` and cross-link it from the other city pages.
 
 Only create city pages with genuinely local content. Ten thin, near-duplicate pages
-compete with each other; two strong ones do not.
+compete with each other; a small number of strong ones do not.
 
 ## Before you go live — replace these placeholders
 
 | Placeholder | Where | Notes |
 |---|---|---|
-| **(615) 555-0142** | Both pages, 404, JSON-LD, `tel:` links | Replace every `+16155550142` too. Use your real business line. |
-| **hello@francisgaragedoors.com** | Both pages, JSON-LD | Create the mailbox or change it. |
-| **License number** | Footer text | Add your actual TN license/registration number where it says "available on request". |
-| **Hours** | Quote panels, footer | Currently Mon–Fri 7–6, Sat 8–2, Sun emergency only. |
+| **(615) 555-0142** | All three pages, 404, JSON-LD, `tel:` links | Replace every `+16155550142` too. Use your real business line. |
+| **hello@francisgaragedoors.com** | All three pages, JSON-LD | Create the mailbox or change it. |
+| **License details** | Footer legal line on all pages | Requirements differ between Tennessee and Georgia. Add real details only when current. |
+| **Hours** | Quote panels, footer | Currently Mon–Fri 7–6, Sat 8–2, Sun closed. |
 | **Warranty language** | Home value list, hero | "Workmanship guaranteed" is a claim — make sure your terms back it up. |
-| **Service list & cities** | Home + Nashville | Keep only what you actually offer and cover. |
-| **Form endpoint** | Both quote forms | See below. Until wired, the form shows a confirmation saying nothing was sent. |
+| **Service list & cities** | Home + both city pages | Keep only what you actually offer and cover. |
+| **Form endpoint** | All three quote forms | See below. Until wired, the form shows a confirmation saying nothing was sent. |
 
 **Phone number is a 555 placeholder.** It will not ring. Replace it before sharing the site.
-The phone appears in both HTML pages, the 404 page, the JSON-LD, and every `tel:` link.
+The phone appears in all three HTML pages, the 404 page, the JSON-LD, and every `tel:` link.
 
 ## Wire up the quote form
 
@@ -99,7 +103,8 @@ The forms are plain HTML with `action="https://formspree.io/f/REPLACE_ME"`. Pick
 
 1. Create a free form at [formspree.io](https://formspree.io) using your email.
 2. Copy the form ID from the endpoint (the part after `/f/`).
-3. In **both** `index.html` and `nashville/index.html`, replace `REPLACE_ME` with that ID.
+3. In **all three** pages (`index.html`, `nashville/index.html`, `marietta/index.html`),
+   replace `REPLACE_ME` with that ID.
 
 When the placeholder is gone, `main.js` stops intercepting and lets the browser submit
 normally. Formspree emails you each request.
@@ -194,15 +199,15 @@ That is the whole loop. GitHub Pages deploys in about a minute.
 ### Deploying without Git (traditional hosting)
 
 Upload the **contents** of `francisgaragedoors` into `public_html` (not the folder itself).
-Keep the `nashville` and `assets` folders intact. Ensure directory indexes are on (they are
-by default on Apache and most shared hosts).
+Keep the `nashville`, `marietta`, and `assets` folders intact. Ensure directory indexes are
+on (they are by default on Apache and most shared hosts).
 
 After launch:
 
 - Add the domain to [Google Search Console](https://search.google.com/search-console) and
   submit `https://francisgaragedoors.com/sitemap.xml`.
-- Check `https://francisgaragedoors.com/nashville/` returns 200 and its canonical tag is right.
-- Run [PageSpeed Insights](https://pagespeed.web.dev/) on both pages.
+- Check that `/nashville/` and `/marietta/` return 200 and their canonical tags are right.
+- Run [PageSpeed Insights](https://pagespeed.web.dev/) on the home page and both city pages.
 - Update `lastmod` dates in `sitemap.xml` when content changes.
 
 ## Content, claims, and photos
@@ -212,11 +217,15 @@ A few deliberate choices in this template:
 - **No invented reviews.** There is no testimonial section with fake names or star ratings.
   Add real Google reviews when you have them (and keep the source honest).
 - **No fake "24/7" or "same-day guaranteed" claims.** Copy says "when schedule allows."
-- **Permit language is general, not legal advice.** The Nashville FAQ reflects the common
-  Metro Nashville rule for like-for-like replacements on 1–2 family homes. Rules change and
-  exceptions exist — verify with Metro Codes, and have your own contracts/claims reviewed.
-- **Licensing.** Tennessee rules vary by county and project size (including the Home
-  Improvement license in Davidson County). Add your real license details only when current.
+- **Permit language is general, not legal advice.** The FAQ copy reflects the common
+  Metro Nashville and City of Marietta rule for like-for-like replacements on 1–2 family
+  homes. Rules change and exceptions exist — verify with the local code office, and have
+  your own contracts/claims reviewed.
+- **Licensing.** Tennessee and Georgia rules differ by state, county, and project size.
+  Add your real license and insurance details only when they are current for the state and
+  scope of work. The site deliberately avoids a blanket "licensed in both states" claim.
+- **Georgia coverage.** Marietta and Cobb County are described as a service area, not a
+  second office. Don't imply a local Marietta address or response times you can't meet.
 - **Photos.** The `assets/img/` folder is empty. Real before/after photos of your own work
   will do more for conversion than any stock image. Recommended sizes:
   - Hero/job photo: 1600×1200 or larger, compressed WebP/JPEG
@@ -257,11 +266,12 @@ tracking script that also affects the form, retest the form afterward.
 ## QA checklist before launch
 
 - [ ] Real phone number replaced everywhere (search for `555-0142` and `+16155550142`)
-- [ ] Real email and license number in place
+- [ ] Real email and current license/insurance details in place
 - [ ] Form endpoint replaced and a live test submission received
-- [ ] `/nashville/` loads directly, home ↔ Nashville links work
+- [ ] `/nashville/` and `/marietta/` load directly; home ↔ city links work
+- [ ] Nashville ↔ Marietta cross-links work
 - [ ] All `mailto:` and `tel:` links work on a phone
 - [ ] Photos added and compressed (if using any)
 - [ ] Privacy policy linked in the footer before collecting form submissions
 - [ ] Google Search Console + sitemap submitted
-- [ ] Address/claims reviewed for accuracy
+- [ ] Address and claims reviewed for accuracy in both TN and GA

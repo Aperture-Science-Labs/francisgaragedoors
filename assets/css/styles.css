@@ -820,6 +820,16 @@ h2 {
 }
 .chip--link a { display: block; padding: 7px 16px; }
 
+.area-cards {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  align-content: center;
+}
+.area-cards .area-card { padding: 22px 24px; }
+.area-cards .area-card-title { font-size: 1.9rem; }
+.area-cards .area-card-foot { margin-top: 16px; padding-top: 12px; }
+
 .area-card {
   position: relative;
   align-self: center;
