@@ -84,7 +84,8 @@ compete with each other; a small number of strong ones do not.
 
 | Placeholder | Where | Notes |
 |---|---|---|
-| **(615) 555-0142** | All three pages, 404, JSON-LD, `tel:` links | Replace every `+16155550142` too. Use your real business line. |
+| **Nashville phone** | Home, Nashville page, 404, JSON-LD, `tel:` links | Set to **(615) 549-7098**. |
+| **Marietta phone (TBD)** | `marietta/index.html` only | Still the placeholder `(615) 555-0142` / `+16155550142`. Replace when the Marietta number is ready. |
 | **hello@francisgaragedoors.com** | All three pages, JSON-LD | Create the mailbox or change it. |
 | **License details** | Footer legal line on all pages | Requirements differ between Tennessee and Georgia. Add real details only when current. |
 | **Hours** | Quote panels, footer | Currently Mon–Fri 7–6, Sat 8–2, Sun closed. |
@@ -92,8 +93,9 @@ compete with each other; a small number of strong ones do not.
 | **Service list & cities** | Home + both city pages | Keep only what you actually offer and cover. |
 | **Form endpoint** | All three quote forms | See below. Until wired, the form shows a confirmation saying nothing was sent. |
 
-**Phone number is a 555 placeholder.** It will not ring. Replace it before sharing the site.
-The phone appears in all three HTML pages, the 404 page, the JSON-LD, and every `tel:` link.
+**Nashville phone is live:** `(615) 549-7098` is used on the home page, the Nashville
+page, the 404 page, the JSON-LD, and every Nashville `tel:` link. The Marietta page still
+uses the `(615) 555-0142` placeholder until a Georgia number is chosen.
 
 ## Wire up the quote form
 
@@ -265,7 +267,8 @@ tracking script that also affects the form, retest the form afterward.
 
 ## QA checklist before launch
 
-- [ ] Real phone number replaced everywhere (search for `555-0142` and `+16155550142`)
+- [x] Nashville phone number replaced on home, Nashville, 404, and JSON-LD
+- [ ] Marietta phone number replaced on `marietta/index.html` (still `555-0142`)
 - [ ] Real email and current license/insurance details in place
 - [ ] Form endpoint replaced and a live test submission received
 - [ ] `/nashville/` and `/marietta/` load directly; home ↔ city links work
