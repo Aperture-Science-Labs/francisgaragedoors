@@ -289,15 +289,43 @@ tracking script that also affects the form, retest the form afterward.
 - Tested layout breakpoints at 1080, 900, and 640 px.
 - JavaScript is progressive enhancement: content and links work without it.
 
+## SEO and AI-search setup
+
+Structured data lives inline in each page's `<head>` and is kept in sync with the
+visible copy. If you change an FAQ question or answer on the page, change it in the
+`FAQPage` block too — mismatched markup is worse than none.
+
+| Signal | Where | Notes |
+|---|---|---|
+| `HomeAndConstructionBusiness` | All pages | Shared `@id` so search engines treat it as one entity. Includes `contactPoint` per city and a `hasOfferCatalog` of the six services. |
+| `FAQPage` | All pages | Mirrors the visible FAQ word for word. Do not add questions the page does not show. |
+| `BreadcrumbList` | City pages | Home → city. |
+| `openingHoursSpecification` | All pages | Mon–Fri 07:00–18:00, Sat 08:00–14:00. Must match the hours printed in the footer. |
+| `llms.txt` | Site root | Plain-language facts for AI answer engines. Update it when hours, numbers, or service areas change. |
+
+Deliberately absent, because the facts are not confirmed yet: `aggregateRating`,
+`review`, `sameAs` (no real social/GBP URLs to point at), a public `streetAddress`,
+and any licence number. Add them only with real values.
+
+Still worth doing when you have the assets:
+
+- **A real photo** (hero or job photo) plus `og:image` and `twitter:card`. There are no
+  `<img>` tags on the site today, which is the biggest remaining gap for both classic
+  SEO and share previews.
+- **A Google Business Profile** per real service area, linked back with `sameAs`.
+- **A privacy policy**, linked in the footer, before the quote form is connected.
+
 ## QA checklist before launch
 
 - [x] Nashville phone number replaced on home, Nashville, 404, and JSON-LD
 - [x] Marietta phone number replaced on `marietta/index.html`
 - [x] Licensing wording deliberately neutral — no license number, no GA coverage claim
+- [x] HTTPS enforced on the apex and `www`, certificate issued by GitHub
+- [x] `FAQPage`, service catalog, contact points, and corrected hours in structured data
+- [x] `llms.txt` published for AI answer engines
 - [ ] `hello@` Mailgun route created and a test forward received
-- [ ] `/nashville/` and `/marietta/` load directly; home ↔ city links work (verified over HTTP)
+- [ ] `/nashville/` and `/marietta/` load directly over HTTPS; home ↔ city links work
 - [ ] Nashville ↔ Marietta cross-links work
-- [ ] HTTPS enforced on the apex and `www`, certificate issued by GitHub
 - [ ] All `mailto:` and `tel:` links work on a phone
 - [ ] Photos added and compressed (if using any)
 - [ ] Privacy policy added and linked before the quote form is connected

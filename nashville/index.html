@@ -21,6 +21,7 @@
   {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
+    "@id": "https://francisgaragedoors.com/#business",
     "name": "Francis Garage Doors",
     "url": "https://francisgaragedoors.com/nashville/",
     "telephone": "+1-615-549-7098",
@@ -33,17 +34,114 @@
       "addressRegion": "TN",
       "addressCountry": "US"
     },
-    "areaServed": {
-      "@type": "City",
-      "name": "Nashville",
-      "containedInPlace": { "@type": "AdministrativeArea", "name": "Davidson County, Tennessee" }
-    },
-    "openingHoursSpecification": [{
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      "opens": "07:00",
-      "closes": "18:00"
-    }]
+    "areaServed": [
+      { "@type": "City", "name": "Nashville" },
+      { "@type": "City", "name": "East Nashville" },
+      { "@type": "City", "name": "Donelson" },
+      { "@type": "City", "name": "Hermitage" },
+      { "@type": "City", "name": "Madison" },
+      { "@type": "City", "name": "Antioch" },
+      { "@type": "City", "name": "Bellevue" },
+      { "@type": "City", "name": "Hendersonville" },
+      { "@type": "City", "name": "Gallatin" },
+      { "@type": "City", "name": "Mount Juliet" },
+      { "@type": "City", "name": "Goodlettsville" },
+      { "@type": "City", "name": "Brentwood" },
+      { "@type": "City", "name": "Franklin" },
+      { "@type": "AdministrativeArea", "name": "Davidson County, Tennessee" },
+      { "@type": "AdministrativeArea", "name": "Sumner County, Tennessee" }
+    ],
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "telephone": "+1-615-549-7098",
+        "contactType": "customer service",
+        "areaServed": "US-TN",
+        "availableLanguage": "English"
+      }
+    ],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "07:00",
+        "closes": "18:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Saturday",
+        "opens": "08:00",
+        "closes": "14:00"
+      }
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Garage door services",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "New garage door installation" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Garage door repair and tune-ups" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Spring and cable service" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Garage door opener installation" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Panel and section replacement" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Preventive maintenance" } }
+      ]
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do I need a permit for a garage door replacement in Nashville?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For a like-for-like replacement on a one- or two-family home, Metro Nashville generally does not require a building permit if the structural opening is unchanged. If you're widening the opening, changing the header, or adding a new electrical circuit for an opener, a permit may be required. We'll point it out during the estimate rather than after the fact."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How quickly can you get to my Nashville home?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It depends on the day and the part needed. Repairs are often scheduled within a few business days, and we try to make room for doors that are stuck open or unusable. Call with your neighborhood and what the door is doing - we'll give you the honest next opening."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does a spring replacement usually involve?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We identify the spring type and size, replace torsion springs in matched pairs, and inspect cables, drums, rollers, and the door's balance while we're there. The door is cycled and tested before we leave. The exact price depends on the door and spring system, so we quote before starting."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can you match the style of an older Nashville home?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Often, yes. Carriage-house styles, raised-panel steel, and window layouts can usually be matched closely. If the original door is no longer made, we'll show you the closest current options and explain the trade-offs in insulation, maintenance, and price."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you work with homeowners, landlords, and property managers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. We handle occupied homes, rentals, and small multi-property portfolios around Nashville. For rentals, we can coordinate access with the tenant and send the invoice and photos to the property manager."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What areas around Nashville do you serve?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Davidson County including East Nashville, Inglewood, Green Hills, 12South, Sylvan Park, Donelson, Hermitage, Madison, Antioch, and Bellevue - plus Hendersonville, Gallatin, Mt. Juliet, Goodlettsville, Brentwood, and Franklin. We also serve Marietta and Cobb County, Georgia - see the Marietta page."
+        }
+      }
+    ]
   }
   </script>
   <script type="application/ld+json">

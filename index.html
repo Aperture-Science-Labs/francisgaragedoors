@@ -21,6 +21,7 @@
   {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
+    "@id": "https://francisgaragedoors.com/#business",
     "name": "Francis Garage Doors",
     "url": "https://francisgaragedoors.com/",
     "telephone": "+1-615-549-7098",
@@ -45,12 +46,128 @@
       { "@type": "City", "name": "Smyrna" },
       { "@type": "City", "name": "Roswell" }
     ],
-    "openingHoursSpecification": [{
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      "opens": "07:00",
-      "closes": "18:00"
-    }]
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "telephone": "+1-615-549-7098",
+        "contactType": "customer service",
+        "areaServed": "US-TN",
+        "availableLanguage": "English"
+      },
+      {
+        "@type": "ContactPoint",
+        "telephone": "+1-678-631-9295",
+        "contactType": "customer service",
+        "areaServed": "US-GA",
+        "availableLanguage": "English"
+      }
+    ],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "07:00",
+        "closes": "18:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Saturday",
+        "opens": "08:00",
+        "closes": "14:00"
+      }
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Garage door services",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "New garage door installation" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Garage door repair and tune-ups" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Spring and cable service" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Garage door opener installation" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Panel and section replacement" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Preventive maintenance" } }
+      ]
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do I need a permit to replace a garage door in Nashville or Marietta?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For a door-for-door replacement on a one- or two-family home, Metro Nashville and the City of Marietta generally do not require a building permit as long as the structural opening stays the same. If the opening changes, a header is modified, or a new opener circuit is added, a permit may be required. We'll flag it during the estimate and point you to the right city or county office."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you serve Marietta and Cobb County?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Marietta and Cobb County are our Georgia service area, including East Cobb, West Cobb, Kennesaw, Smyrna, Acworth, Powder Springs, Austell, Mableton, Vinings, and Roswell. Nashville and Middle Tennessee remain our Tennessee service area."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are you licensed and insured in both states?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Requirements differ between Tennessee and Georgia, and a blanket answer may not fit your project. Ask us for current license and insurance details for the state and scope of your job, and we'll provide them in writing before work begins."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does a garage door installation take?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most standard residential replacements take about three to five hours once we're on site. Larger doors, low-headroom setups, and openers can add time. We'll give you a realistic window before the appointment instead of a vague \"sometime today.\""
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can you replace just the spring?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes - and for torsion systems we replace both springs together. A pair shares the load, so when one breaks, the other has usually lived the same number of cycles. Replacing one now often means a second service call later."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "My door won't close. Is that a repair or a replacement?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Usually a repair. Safety sensors, limit settings, tracks, rollers, cables, or a failed spring can all stop a door. We diagnose the system first. Replacement only makes sense when the door itself is structurally tired or the repair cost stops being sensible."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you install and service openers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. We install and service belt, chain, and screw-drive openers, including Wi-Fi models, battery backup, keypads, and safety sensors. We also check the door's balance and travel limits so the opener isn't fighting a door that needs adjustment."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What areas do you serve?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nashville and Davidson County, Hendersonville and Sumner County, plus nearby Tennessee communities like Gallatin, Mt. Juliet, Goodlettsville, Hermitage, Brentwood, and Franklin. In Georgia, we serve Marietta and Cobb County, including East Cobb, West Cobb, Kennesaw, Smyrna, Acworth, and Roswell. Call with your ZIP code and we'll confirm quickly."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does a new garage door cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It depends on size, insulation, material, window options, and whether the old door and hardware need extra work. Rather than quote a number that won't survive the first question, we'll ask for your opening size and show you real options at a few price points."
+        }
+      }
+    ]
   }
   </script>
 </head>

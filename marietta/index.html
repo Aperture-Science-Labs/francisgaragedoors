@@ -21,6 +21,7 @@
   {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
+    "@id": "https://francisgaragedoors.com/#business",
     "name": "Francis Garage Doors",
     "url": "https://francisgaragedoors.com/marietta/",
     "telephone": "+1-678-631-9295",
@@ -33,17 +34,119 @@
       "addressRegion": "TN",
       "addressCountry": "US"
     },
-    "areaServed": {
-      "@type": "City",
-      "name": "Marietta",
-      "containedInPlace": { "@type": "AdministrativeArea", "name": "Cobb County, Georgia" }
-    },
-    "openingHoursSpecification": [{
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      "opens": "07:00",
-      "closes": "18:00"
-    }]
+    "areaServed": [
+      { "@type": "City", "name": "Marietta" },
+      { "@type": "City", "name": "East Cobb" },
+      { "@type": "City", "name": "West Cobb" },
+      { "@type": "City", "name": "Kennesaw" },
+      { "@type": "City", "name": "Smyrna" },
+      { "@type": "City", "name": "Acworth" },
+      { "@type": "City", "name": "Powder Springs" },
+      { "@type": "City", "name": "Austell" },
+      { "@type": "City", "name": "Mableton" },
+      { "@type": "City", "name": "Vinings" },
+      { "@type": "City", "name": "Roswell" },
+      { "@type": "AdministrativeArea", "name": "Cobb County, Georgia" }
+    ],
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "telephone": "+1-678-631-9295",
+        "contactType": "customer service",
+        "areaServed": "US-GA",
+        "availableLanguage": "English"
+      }
+    ],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "07:00",
+        "closes": "18:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Saturday",
+        "opens": "08:00",
+        "closes": "14:00"
+      }
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Garage door services",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "New garage door installation" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Garage door repair and tune-ups" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Spring and cable service" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Garage door opener installation" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Panel and section replacement" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Preventive maintenance" } }
+      ]
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do I need a permit for a garage door replacement in Marietta?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For a like-for-like replacement on a one- or two-family home, the City of Marietta and Cobb County generally do not require a building permit if the structural opening is unchanged. If you're widening the opening, changing the header, or adding a new electrical circuit for an opener, a permit may be required. We'll point it out during the estimate rather than after the fact."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How quickly can you get to my Marietta home?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It depends on the day and the part needed. Repairs are often scheduled within a few business days, and we try to make room for doors that are stuck open or unusable. Call with your neighborhood and what the door is doing - we'll give you the honest next opening."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does a spring replacement usually involve?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We identify the spring type and size, replace torsion springs in matched pairs, and inspect cables, drums, rollers, and the door's balance while we're there. The door is cycled and tested before we leave. The exact price depends on the door and spring system, so we quote before starting."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can you match the style of an older Marietta home?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Often, yes. Carriage-house styles, raised-panel steel, and window layouts can usually be matched closely. If the original door is no longer made, we'll show you the closest current options and explain the trade-offs in insulation, maintenance, and price."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you work with homeowners, landlords, and property managers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. We handle occupied homes, rentals, and small multi-property portfolios around Marietta. For rentals, we can coordinate access with the tenant and send the invoice and photos to the property manager."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What areas around Marietta do you serve?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Cobb County including East Cobb, Marietta Square, Downtown Marietta, West Cobb, Kennesaw, Smyrna, Acworth, Powder Springs, Austell, Mableton, Vinings, and Roswell. We also serve Nashville and Middle Tennessee - see the Nashville page."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are you licensed and insured in Georgia?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Requirements differ between Tennessee and Georgia, and a blanket answer may not fit your project. Ask us for current license and insurance details for the state and scope of your job, and we'll provide them in writing before work begins."
+        }
+      }
+    ]
   }
   </script>
   <script type="application/ld+json">
