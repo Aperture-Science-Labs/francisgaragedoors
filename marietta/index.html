@@ -457,7 +457,11 @@
             </ul>
           </div>
 
-          <form class="quote-form" action="https://formspree.io/f/REPLACE_ME" method="post" data-quote-form>
+          <form class="quote-form" action="https://api.web3forms.com/submit" method="post" data-quote-form>
+            <input type="hidden" name="access_key" value="326c42b6-a1f5-4bc7-83fc-96d458c32d84">
+            <input type="hidden" name="subject" value="New Marietta estimate request from francisgaragedoors.com">
+            <input type="hidden" name="from_name" value="Francis Garage Doors">
+            <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" aria-hidden="true">
             <div class="field field--full">
               <label for="name">Your name</label>
               <input id="name" name="name" type="text" autocomplete="name" placeholder="First and last" required>
@@ -508,7 +512,8 @@
               <button class="btn btn-primary btn-block" type="submit">Request my Marietta estimate</button>
               <p class="form-note">We'll only use your details to respond to this request. No spam, no list.</p>
             </div>
-            <p class="form-success" role="status" hidden data-form-success>Thanks — your request is ready. This template is not connected to a form service yet, so nothing was sent. Call (678) 631-9295 or email us directly.</p>
+            <p class="form-success" role="status" hidden data-form-success>Thanks! Your request has been sent to our Marietta team. We'll get back to you using the phone number or email you gave us.</p>
+            <p class="form-error" role="alert" hidden data-form-error>Sorry, your request couldn't be sent. Please try again, or call (678) 631-9295 or email marietta@francisgaragedoors.com.</p>
           </form>
         </div>
       </div>

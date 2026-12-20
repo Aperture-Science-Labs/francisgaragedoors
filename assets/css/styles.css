@@ -1085,6 +1085,20 @@ h2 {
   line-height: 1.5;
   color: #6b4a10;
 }
+.form-error {
+  grid-column: 1 / -1;
+  padding: 12px 14px;
+  background: #fdecec;
+  border: 1px solid #f2c4c4;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #7a1f1f;
+}
+.quote-form button[disabled] {
+  opacity: 0.7;
+  cursor: wait;
+}
 
 /* Local page ------------------------------------------------------------- */
 .split--local { grid-template-columns: 1fr 0.92fr; }

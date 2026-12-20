@@ -91,19 +91,41 @@ compete with each other; a small number of strong ones do not.
 | **Hours** | Quote panels, footer | Currently Mon–Fri 7–6, Sat 8–2, Sun closed. |
 | **Warranty language** | Home value list, hero | "Workmanship guaranteed" is a claim — make sure your terms back it up. |
 | **Service list & cities** | Home + both city pages | Keep only what you actually offer and cover. |
-| **Form endpoint** | All three quote forms | Intentionally still `REPLACE_ME`. The form shows a confirmation that says nothing was sent. See below. |
+| **Form endpoint** | All three quote forms | Marietta is connected to Web3Forms. The home and Nashville forms still carry `REPLACE_ME` and honestly say nothing was sent until their access key is added. See below. |
 
 **Both phone numbers are live:** `(615) 549-7098` for Nashville (home page, Nashville
 page, 404, JSON-LD, `tel:` links) and `(678) 631-9295` for Marietta (Marietta page,
 JSON-LD, `tel:` links).
 
-## Wire up the quote form
+## Quote forms (Web3Forms)
 
-**Status: deliberately not connected.** The forms are plain HTML with
-`action="https://formspree.io/f/REPLACE_ME"`. While `REPLACE_ME` is present, `main.js`
-intercepts the submit and shows an honest message: nothing was sent, call or email
-instead. That is the intended behaviour for now — phone and email are the live contact
-paths. When you want form leads, pick one of the options below.
+| Page | Recipient | Status |
+|---|---|---|
+| Marietta | `marietta@francisgaragedoors.com` | Connected to Web3Forms |
+| Nashville | `nashville@francisgaragedoors.com` | Waiting for its own access key; placeholder still shows the honest "nothing was sent" message |
+| Home | `nashville@francisgaragedoors.com` | Waiting for its own access key; same fallback |
+
+A form is live when its `action` is `https://api.web3forms.com/submit` and it carries a
+hidden `access_key`. `main.js` then sends it in the background and shows an inline success
+or error message. Any form still pointing at `REPLACE_ME` shows the local "nothing was sent"
+message instead of pretending.
+
+### How the Web3Forms setup works
+
+- **Access keys are public by design.** They act as an alias for the recipient address and
+  are not secrets. The hidden `subject`, `from_name`, `page` fields and a hidden `botcheck`
+  field go along with each submission.
+- **Recipients are the forwarding aliases, never the real inboxes.** Web3Forms emails
+  `marietta@` or `nashville@`; the registrar forwards each alias to the real inbox. The
+  real destination addresses must never be committed to this public repo.
+- **Free plan limits:** 250 submissions a month shared across the account, one recipient
+  per form, unlimited forms, and up to three linked email addresses (primary plus two).
+  Each city form gets its own key tied to its alias.
+- **Privacy:** Web3Forms stores submissions and sends them on. Its default retention is
+  three years; set each form's retention to the shortest option (7 days) in the Web3Forms
+  dashboard. A privacy policy page should be added to the site and linked in the footer.
+- **Do not test with server-side `curl`.** Web3Forms rejects non-browser requests with a
+  403. Test by submitting the live form in a browser and confirming the message arrives.
 
 ### Contact email
 
@@ -130,26 +152,17 @@ There is no DMARC record yet. A starter record such as
 `_dmarc` TXT `v=DMARC1; p=none; rua=mailto:nashville@francisgaragedoors.com` can be added
 later to watch reports before tightening the policy.
 
-### Form options
+### Connecting the remaining two forms
 
-### Option A — Formspree (works on any host)
-
-1. Create a free form at [formspree.io](https://formspree.io) using your email.
-2. Copy the form ID from the endpoint (the part after `/f/`).
-3. In **all three** pages (`index.html`, `nashville/index.html`, `marietta/index.html`),
-   replace `REPLACE_ME` with that ID.
-
-When the placeholder is gone, `main.js` stops intercepting and lets the browser submit
-normally. Formspree emails you each request.
-
-### Option B — Netlify Forms (only if hosting on Netlify)
-
-1. Add `netlify` (or `data-netlify="true"`) to each `<form>`.
-2. Remove the `action` attribute, or set `action="/thanks.html"` and add a thank-you page.
-3. Add `<input type="hidden" name="form-name" value="quote">` so Netlify recognizes it.
-4. Submissions appear under **Forms** in the Netlify dashboard.
-
-Either way, test a real submission before pointing the domain at the site.
+1. In Web3Forms, create an access key for `nashville@francisgaragedoors.com` and activate it
+   from the email that arrives in the Nashville inbox.
+2. On `index.html` and `nashville/index.html`, change the form `action` to
+   `https://api.web3forms.com/submit`.
+3. Add the same hidden fields the Marietta form uses: `access_key`, `subject`, `from_name`,
+   and the `botcheck` honeypot. Give each page its own subject.
+4. Replace the placeholder text inside `data-form-success` with a real confirmation and add
+   the matching `data-form-error` paragraph with the right phone number and email.
+5. Push, submit each live form in a browser once, and confirm the messages arrive.
 
 ## Deploy from Git (GitHub Pages)
 

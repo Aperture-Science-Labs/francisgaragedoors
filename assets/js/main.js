@@ -95,26 +95,82 @@
     });
   }
 
-  /* Quote form ------------------------------------------------------------
-     The action points at a Formspree placeholder. Until it is replaced,
-     the form shows a local confirmation instead of pretending to send. */
+  /* Quote forms ------------------------------------------------------------
+     Forms with a Web3Forms access key are sent in the background and show
+     an inline confirmation or error. Forms still carrying REPLACE_ME show
+     an honest message instead of pretending to send. */
   document.querySelectorAll("[data-quote-form]").forEach(function (form) {
+    var button = form.querySelector('button[type="submit"]');
+    var buttonLabel = button ? button.textContent : "";
+    var success = form.querySelector("[data-form-success]");
+    var successText = success ? success.textContent : "";
+    var failure = form.querySelector("[data-form-error]");
+
+    var showMessage = function (el) {
+      if (!el) return;
+      el.hidden = false;
+      el.setAttribute("tabindex", "-1");
+      el.focus({ preventScroll: true });
+      el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+    };
+
     form.addEventListener("submit", function (event) {
       var action = form.getAttribute("action") || "";
 
-      if (action.indexOf("REPLACE_ME") === -1) {
-        return; // Real endpoint configured: let the browser submit it.
+      if (action.indexOf("REPLACE_ME") !== -1) {
+        event.preventDefault();
+        showMessage(success);
+        return;
+      }
+
+      if (action.indexOf("web3forms.com") === -1) {
+        return; // Some other endpoint: let the browser submit normally.
       }
 
       event.preventDefault();
+      if (success) success.hidden = true;
+      if (failure) failure.hidden = true;
 
-      var success = form.querySelector("[data-form-success]");
-      if (success) {
-        success.hidden = false;
-        success.setAttribute("tabindex", "-1");
-        success.focus({ preventScroll: true });
-        success.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+      var payload = {};
+      new FormData(form).forEach(function (value, key) {
+        payload[key] = value;
+      });
+
+      if (button) {
+        button.disabled = true;
+        button.textContent = "Sending...";
       }
+
+      fetch(action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload)
+      })
+        .then(function (response) {
+          return response.json().catch(function () { return {}; }).then(function (data) {
+            return { ok: response.ok, data: data };
+          });
+        })
+        .then(function (result) {
+          if (result.ok && result.data && result.data.success) {
+            form.reset();
+            if (success) {
+              success.textContent = successText;
+              showMessage(success);
+            }
+          } else {
+            showMessage(failure);
+          }
+        })
+        .catch(function () {
+          showMessage(failure);
+        })
+        .then(function () {
+          if (button) {
+            button.disabled = false;
+            button.textContent = buttonLabel;
+          }
+        });
     });
   });
 })();
