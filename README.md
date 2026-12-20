@@ -86,7 +86,7 @@ compete with each other; a small number of strong ones do not.
 |---|---|---|
 | **Nashville phone** | Home, Nashville page, 404, JSON-LD, `tel:` links | Set to **(615) 549-7098**. |
 | **Marietta phone** | `marietta/index.html` only | Set to **(678) 631-9295**. |
-| **hello@francisgaragedoors.com** | All three pages, JSON-LD | Mailgun already receives mail for the domain (MX → `mxa`/`mxb.mailgun.org`). A route forwarding this address to a real inbox still has to be created — see *Contact email* below. |
+| **Email addresses** | Home + Nashville: `nashville@`; Marietta: `marietta@` | Shown on the pages, in `mailto:` links, JSON-LD, and `llms.txt`. Forwarding is set up at the registrar; the real destination inbox is deliberately not stored in this public repo. See *Contact email* below. |
 | **License details** | Footer legal line on all pages | Deliberately left neutral: no license number and no claim of Georgia coverage. Add real, current details only when confirmed. |
 | **Hours** | Quote panels, footer | Currently Mon–Fri 7–6, Sat 8–2, Sun closed. |
 | **Warranty language** | Home value list, hero | "Workmanship guaranteed" is a claim — make sure your terms back it up. |
@@ -107,21 +107,28 @@ paths. When you want form leads, pick one of the options below.
 
 ### Contact email
 
-`hello@francisgaragedoors.com` is used on every page and in the JSON-LD. The domain's
-MX records already point at Mailgun, so inbound mail to it is accepted; what's missing is
-a Mailgun route that forwards it somewhere real.
+The site publishes two addresses:
 
-1. In Mailgun, open **Receiving → Routes → Create route**.
-2. Expression: `match_recipient("hello@francisgaragedoors.com")`.
-3. Action: `forward("you@your-real-inbox.com")` (add `store()` too if you want a copy).
-4. Send a test message and confirm it arrives.
+- `nashville@francisgaragedoors.com` on the home and Nashville pages.
+- `marietta@francisgaragedoors.com` on the Marietta page.
 
-Once that works, nothing on the site needs to change — the address is already correct.
+Each address appears in the visible contact block, the `mailto:` link, the business
+JSON-LD (including the matching `contactPoint`), and `llms.txt`.
 
-Optional hardening: there is no DMARC record yet. A starter record such as
-`_dmarc` TXT `v=DMARC1; p=none; rua=mailto:hello@francisgaragedoors.com` lets you watch
-reports before tightening the policy. DKIM is present at `pic._domainkey` and SPF at the
-apex (`v=spf1 include:mailgun.org ~all`).
+**How forwarding works.** The addresses are only aliases; the real inbox they forward to
+lives outside this repository and must never be committed here, because the site repo is
+public. At the time of writing the domain's nameservers are Squarespace Domains
+(`ns-cloud-b*.googledomains.com`) and its MX records point at Mailgun
+(`mxa`/`mxb.mailgun.org`). Email forwarding is configured in the registrar's domain
+settings, not in Mailgun routes. If Squarespace forwarding asks to replace the MX records,
+that is expected; leave the GitHub Pages `A` and `www CNAME` records alone.
+
+To verify forwarding after a change, check the MX records and send a test message to each
+address from an outside inbox. Only publish an address once its forward has been tested.
+
+There is no DMARC record yet. A starter record such as
+`_dmarc` TXT `v=DMARC1; p=none; rua=mailto:nashville@francisgaragedoors.com` can be added
+later to watch reports before tightening the policy.
 
 ### Form options
 
@@ -326,7 +333,7 @@ Still worth doing when you have the assets:
 - [x] HTTPS enforced on the apex and `www`, certificate issued by GitHub
 - [x] `FAQPage`, service catalog, contact points, and corrected hours in structured data
 - [x] `llms.txt` published for AI answer engines
-- [ ] `hello@` Mailgun route created and a test forward received
+- [ ] `nashville@` and `marietta@` forwarding tested from an outside inbox
 - [ ] `/nashville/` and `/marietta/` load directly over HTTPS; home ↔ city links work
 - [ ] Nashville ↔ Marietta cross-links work
 - [ ] All `mailto:` and `tel:` links work on a phone
