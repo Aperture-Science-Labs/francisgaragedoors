@@ -226,6 +226,16 @@ h2 {
 .text-link:hover span { transform: translateX(3px); }
 .text-link--dark { color: var(--ink); }
 
+.inline-link {
+  color: var(--amber-deep);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.18s ease;
+}
+.inline-link:hover { color: var(--ink); }
+
 /* Header ----------------------------------------------------------------- */
 .site-header {
   position: sticky;

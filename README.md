@@ -240,6 +240,9 @@ After launch:
 
 A few deliberate choices in this template:
 
+- **Manufacturer.** New door installations use **C.H.I. Overhead Doors**, linked to
+  <https://www.chiohd.com/> from the "New door installation" card on all three pages and
+  noted in `llms.txt`.
 - **No invented reviews.** There is no testimonial section with fake names or star ratings.
   Add real Google reviews when you have them (and keep the source honest).
 - **No fake "24/7" or "same-day guaranteed" claims.** Copy says "when schedule allows."
