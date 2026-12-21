@@ -439,95 +439,30 @@ h2 {
   background: var(--amber);
 }
 
-/* Door illustration */
+/* Hero photo card */
 .hero-visual {
   position: relative;
-  padding: 26px 10px 30px;
+  padding: 22px 14px 26px;
   justify-self: end;
-  width: min(100%, 440px);
+  width: min(100%, 470px);
 }
 
-.door-frame {
+.hero-photo {
   position: relative;
-  padding: 14px;
-  border-radius: 14px;
-  background: linear-gradient(145deg, #30373b, #1a1e20 60%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.11);
-  transform: rotate(-1.4deg);
+  margin: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: var(--shadow-lg), 0 26px 50px rgba(0, 0, 0, 0.45);
+  background: #0f1214;
 }
-.door-track {
-  position: absolute;
-  top: 34px;
-  bottom: 34px;
-  right: -9px;
-  width: 6px;
-  border-radius: 4px;
-  background: linear-gradient(180deg, #4a5256, #23282b);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4);
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  object-position: 50% 58%;
 }
-
-.door {
-  display: grid;
-  gap: 9px;
-  padding: 10px;
-  border-radius: 6px;
-  background: #101314;
-  border: 1px solid rgba(0, 0, 0, 0.55);
-  box-shadow: inset 0 8px 22px rgba(0, 0, 0, 0.6);
-}
-
-.door-panel {
-  position: relative;
-  height: 78px;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 9px;
-  padding: 9px;
-  border-radius: 4px;
-  background: linear-gradient(180deg, #3a4246 0%, #2b3235 55%, #242a2d 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    inset 0 -2px 5px rgba(0, 0, 0, 0.35),
-    0 2px 5px rgba(0, 0, 0, 0.35);
-}
-.door-panel span {
-  border-radius: 2px;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(0, 0, 0, 0.12));
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.045);
-}
-.door-windows {
-  background: linear-gradient(180deg, #2b3235, #22282b);
-  height: 62px;
-  padding: 8px;
-}
-.door-windows span {
-  background: linear-gradient(150deg, #9fb8bd 0%, #647b80 45%, #405256 100%);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), inset 0 4px 10px rgba(0, 0, 0, 0.25);
-}
-.door-handle {
-  position: absolute;
-  right: 30px;
-  top: 54%;
-  width: 8px;
-  height: 58px;
-  border-radius: 5px;
-  background: linear-gradient(90deg, #9b7b48, #d6ae6c 45%, #8c6d3d);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
-}
-.door-handle::before,
-.door-handle::after {
-  content: "";
-  position: absolute;
-  left: -3px;
-  width: 14px;
-  height: 5px;
-  border-radius: 2px;
-  background: #3a3f41;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
-}
-.door-handle::before { top: 4px; }
-.door-handle::after { bottom: 4px; }
 
 .float-card {
   position: absolute;
@@ -564,8 +499,8 @@ h2 {
   color: var(--amber-deep);
 }
 .float-icon svg { width: 20px; height: 20px; }
-.float-card--one { top: 4px; left: -26px; }
-.float-card--two { bottom: 0; right: -12px; animation-delay: -3.5s; }
+.float-card--one { top: 2px; left: -22px; }
+.float-card--two { bottom: 6px; right: -12px; animation-delay: -3.5s; }
 
 @keyframes float {
   0%, 100% { transform: translateY(0); }
@@ -1303,7 +1238,8 @@ h2 {
   .hero { padding: 60px 0 72px; }
   .hero-grid { grid-template-columns: 1fr; gap: 52px; }
   .hero-copy h1 { max-width: 15ch; }
-  .hero-visual { justify-self: center; width: min(100%, 410px); }
+  .hero-visual { justify-self: center; width: min(100%, 470px); }
+  .hero-photo img { height: 340px; }
   .float-card--one { left: -8px; }
   .float-card--two { right: -4px; }
 
@@ -1339,9 +1275,8 @@ h2 {
   .hero-ctas { flex-direction: column; align-items: stretch; }
   .hero-ctas .btn { width: 100%; }
   .hero-points { gap: 8px 18px; font-size: 0.78rem; }
-  .door-panel { height: 58px; }
-  .door-windows { height: 48px; }
-  .door-handle { height: 44px; width: 7px; }
+  .hero-photo { border-radius: 18px; }
+  .hero-photo img { height: 300px; }
   .float-card { padding: 10px 12px 10px 10px; }
   .float-card small { display: none; }
   .float-card--one { top: -6px; left: -4px; }

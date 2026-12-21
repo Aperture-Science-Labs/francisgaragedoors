@@ -34,7 +34,7 @@ francisgaragedoors/
 │  ├─ css/styles.css       All styling, responsive + reduced-motion support
 │  ├─ js/main.js           Nav, FAQ accordion, scroll reveals, form fallback
 │  ├─ favicon.svg          Browser icon (amber garage door)
-│  └─ img/                 Empty — add real photos here
+│  └─ img/                 hero-door.jpg (temporary stock hero photo)
 ├─ robots.txt
 ├─ sitemap.xml
 ├─ CNAME                   GitHub Pages custom domain (francisgaragedoors.com)
@@ -45,8 +45,9 @@ francisgaragedoors/
 └─ README.md               This file
 ```
 
-The hero "door" is drawn with CSS, so the site looks complete before you have photos.
-Swap in real job photos when you have them (see below).
+The home hero uses a real photo card. It currently shows a free Unsplash stock photo
+(placeholder, not Francis work). Replace it with a photo of your own installed door, or an
+approved C.H.I. dealer photo, when you have one (see below).
 
 ## City pages
 
@@ -275,9 +276,12 @@ A few deliberate choices in this template:
   scope of work. The site deliberately avoids a blanket "licensed in both states" claim.
 - **Georgia coverage.** Marietta and Cobb County are described as a service area, not a
   second office. Don't imply a local Marietta address or response times you can't meet.
-- **Photos.** The `assets/img/` folder is empty. Real before/after photos of your own work
-  will do more for conversion than any stock image. Recommended sizes:
-  - Hero/job photo: 1600×1200 or larger, compressed WebP/JPEG
+- **Photos.** `assets/img/hero-door.jpg` is a temporary free Unsplash placeholder
+  (<https://unsplash.com/photos/modern-garage-doors-on-a-white-house-3qRx6B4cT6g>),
+  used for the home hero card and `og:image`. Real before/after photos of your own work
+  will do more for conversion than any stock image, so swap it out when you can.
+  Recommended sizes:
+  - Hero/job photo: 1600×1200 or larger, compressed WebP/JPEG (the current file is 900×600)
   - Service thumbnails: 800×600
   - Use descriptive `alt` text ("New insulated steel garage door, Hendersonville TN")
 - **Logo.** The mark is inline SVG; there is no image file to replace unless you want one.
@@ -332,9 +336,8 @@ and any licence number. Add them only with real values.
 
 Still worth doing when you have the assets:
 
-- **A real photo** (hero or job photo) plus `og:image` and `twitter:card`. There are no
-  `<img>` tags on the site today, which is the biggest remaining gap for both classic
-  SEO and share previews.
+- **Replace the temporary stock hero photo** with a real job photo of your own work;
+  `og:image` and `twitter:card` are already wired to the hero image on the home page.
 - **A Google Business Profile** per real service area, linked back with `sameAs`.
 - **A privacy policy**, linked in the footer, before the quote form is connected.
 
@@ -350,7 +353,8 @@ Still worth doing when you have the assets:
 - [ ] `/nashville/` and `/marietta/` load directly over HTTPS; home ↔ city links work
 - [ ] Nashville ↔ Marietta cross-links work
 - [ ] All `mailto:` and `tel:` links work on a phone
-- [ ] Photos added and compressed (if using any)
+- [x] Hero photo added with `og:image` and `twitter:card` (temporary stock placeholder)
+- [ ] Replace temporary stock hero photo with a real Francis job photo
 - [ ] Privacy policy added and linked before the quote form is connected
 - [ ] Google Search Console + sitemap submitted
 - [ ] Address and claims reviewed for accuracy in both TN and GA
