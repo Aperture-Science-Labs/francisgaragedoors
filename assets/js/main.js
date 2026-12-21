@@ -96,9 +96,11 @@
   }
 
   /* Quote forms ------------------------------------------------------------
-     Forms with a Web3Forms access key are sent in the background and show
-     an inline confirmation or error. Forms still carrying REPLACE_ME show
-     an honest message instead of pretending to send. */
+     Forms pointing at the FormSubmit AJAX endpoint are sent in the background
+     and show an inline confirmation or error. The home form can route Georgia
+     cities to the Marietta endpoint via data-alt-action and data-alt-cities.
+     Forms still carrying REPLACE_ME show an honest message instead of
+     pretending to send. */
   document.querySelectorAll("[data-quote-form]").forEach(function (form) {
     var button = form.querySelector('button[type="submit"]');
     var buttonLabel = button ? button.textContent : "";
@@ -123,7 +125,7 @@
         return;
       }
 
-      if (action.indexOf("web3forms.com") === -1) {
+      if (action.indexOf("formsubmit.co/ajax/") === -1) {
         return; // Some other endpoint: let the browser submit normally.
       }
 
@@ -136,12 +138,19 @@
         payload[key] = value;
       });
 
+      var endpoint = action;
+      var altAction = form.getAttribute("data-alt-action");
+      var altCities = (form.getAttribute("data-alt-cities") || "").split("|");
+      if (altAction && payload.city && altCities.indexOf(payload.city) !== -1) {
+        endpoint = altAction;
+      }
+
       if (button) {
         button.disabled = true;
         button.textContent = "Sending...";
       }
 
-      fetch(action, {
+      fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload)
@@ -152,7 +161,8 @@
           });
         })
         .then(function (result) {
-          if (result.ok && result.data && result.data.success) {
+          var sent = result.ok && result.data && (result.data.success === true || result.data.success === "true");
+          if (sent) {
             form.reset();
             if (success) {
               success.textContent = successText;

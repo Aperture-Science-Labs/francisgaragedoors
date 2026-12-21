@@ -92,41 +92,50 @@ compete with each other; a small number of strong ones do not.
 | **Hours** | Quote panels, footer | Currently Mon–Fri 7–6, Sat 8–2, Sun closed. |
 | **Warranty language** | Home value list, hero | "Workmanship guaranteed" is a claim — make sure your terms back it up. |
 | **Service list & cities** | Home + both city pages | Keep only what you actually offer and cover. |
-| **Form endpoint** | All three quote forms | Marietta is connected to Web3Forms. The home and Nashville forms still carry `REPLACE_ME` and honestly say nothing was sent until their access key is added. See below. |
+| **Form endpoint** | All three quote forms | Connected to FormSubmit. Marietta uses its coded endpoint; Nashville uses its alias endpoint until its coded endpoint is issued. See below. |
 
 **Both phone numbers are live:** `(615) 549-7098` for Nashville (home page, Nashville
 page, 404, JSON-LD, `tel:` links) and `(678) 631-9295` for Marietta (Marietta page,
 JSON-LD, `tel:` links).
 
-## Quote forms (Web3Forms)
+## Quote forms (FormSubmit)
 
-| Page | Recipient | Status |
+| Page | Delivered to | Form endpoint |
 |---|---|---|
-| Marietta | `marietta@francisgaragedoors.com` | Connected to Web3Forms |
-| Nashville | `nashville@francisgaragedoors.com` | Waiting for its own access key; placeholder still shows the honest "nothing was sent" message |
-| Home | `nashville@francisgaragedoors.com` | Waiting for its own access key; same fallback |
+| Marietta | `marietta@` alias (email #1) | `https://formsubmit.co/ajax/2edfa13f54bd678fbd7c80ec1d13d36c` |
+| Home, Georgia city picked | same `marietta@` alias | home form `data-alt-action` |
+| Home, any other city | `nashville@` alias (email #2) | home form `action` |
+| Nashville | `nashville@` alias (email #2) | `https://formsubmit.co/ajax/nashville@francisgaragedoors.com` |
 
-A form is live when its `action` is `https://api.web3forms.com/submit` and it carries a
-hidden `access_key`. `main.js` then sends it in the background and shows an inline success
-or error message. Any form still pointing at `REPLACE_ME` shows the local "nothing was sent"
-message instead of pretending.
+`main.js` posts each form in the background to FormSubmit's AJAX endpoint and shows the
+inline success or error paragraph. Forms still pointing at `REPLACE_ME` show the honest
+"nothing was sent" message instead.
 
-### How the Web3Forms setup works
+### How the FormSubmit setup works
 
-- **Access keys are public by design.** They act as an alias for the recipient address and
-  are not secrets. The hidden `subject`, `from_name`, `page` fields and a hidden `botcheck`
-  field go along with each submission.
-- **Recipients are the forwarding aliases, never the real inboxes.** Web3Forms emails
-  `marietta@` or `nashville@`; the registrar forwards each alias to the real inbox. The
-  real destination addresses must never be committed to this public repo.
-- **Free plan limits:** 250 submissions a month shared across the account, one recipient
-  per form, unlimited forms, and up to three linked email addresses (primary plus two).
-  Each city form gets its own key tied to its alias.
-- **Privacy:** Web3Forms stores submissions and sends them on. Its default retention is
-  three years; set each form's retention to the shortest option (7 days) in the Web3Forms
-  dashboard. A privacy policy page should be added to the site and linked in the footer.
-- **Do not test with server-side `curl`.** Web3Forms rejects non-browser requests with a
-  403. Test by submitting the live form in a browser and confirming the message arrives.
+- **Recipients are aliases, never the real inboxes.** Each endpoint goes to a
+  `@francisgaragedoors.com` alias, which the registrar forwards to the real inbox. The real
+  destination addresses must never be committed to this public repo.
+- **Home-page routing.** The home form has `data-alt-action` (Marietta endpoint) and
+  `data-alt-cities`. If the visitor picks Marietta, East Cobb, Kennesaw, Smyrna, or Roswell,
+  `main.js` sends that lead to the Marietta endpoint; everything else goes to Nashville.
+- **Activation is required once per address.** The first submission to a new endpoint
+  triggers an activation email to that alias. While it is unactivated FormSubmit answers
+  with HTTP 200 and `success: "false"` ("This form needs Activation"), so the page shows the
+  error paragraph. Click the activation link in the forwarded inbox, then submit again.
+- **Coded endpoints.** After activation FormSubmit sends a random string that hides the
+  address. Marietta's code is `2edfa13f54bd678fbd7c80ec1d13d36c`; it is used on the Marietta
+  page and as the home form's Marietta alternative. Nashville still uses its plain alias
+  endpoint. When its code arrives, replace
+  `https://formsubmit.co/ajax/nashville@francisgaragedoors.com` in both `index.html` and
+  `nashville/index.html`.
+- **Hidden fields.** `_subject` sets the email subject, `_template=table` formats the email,
+  `_captcha=false` is needed for background sending, and `_honey` is a hidden spam trap. The
+  visitor's `email` field becomes the Reply-To automatically; `page` records which page the
+  lead came from.
+- **Free service limits.** FormSubmit has no account or published paid plan and advertises
+  unlimited forms and submissions, rate-limited. Submissions are kept for 30 days for
+  recovery and there is no dashboard. A privacy policy page should be linked in the footer.
 
 ### Contact email
 
@@ -152,18 +161,6 @@ address from an outside inbox. Only publish an address once its forward has been
 There is no DMARC record yet. A starter record such as
 `_dmarc` TXT `v=DMARC1; p=none; rua=mailto:nashville@francisgaragedoors.com` can be added
 later to watch reports before tightening the policy.
-
-### Connecting the remaining two forms
-
-1. In Web3Forms, create an access key for `nashville@francisgaragedoors.com` and activate it
-   from the email that arrives in the Nashville inbox.
-2. On `index.html` and `nashville/index.html`, change the form `action` to
-   `https://api.web3forms.com/submit`.
-3. Add the same hidden fields the Marietta form uses: `access_key`, `subject`, `from_name`,
-   and the `botcheck` honeypot. Give each page its own subject.
-4. Replace the placeholder text inside `data-form-success` with a real confirmation and add
-   the matching `data-form-error` paragraph with the right phone number and email.
-5. Push, submit each live form in a browser once, and confirm the messages arrive.
 
 ## Deploy from Git (GitHub Pages)
 
@@ -355,6 +352,7 @@ Still worth doing when you have the assets:
 - [ ] All `mailto:` and `tel:` links work on a phone
 - [x] Hero photo added with `og:image` and `twitter:card` (temporary stock placeholder)
 - [ ] Replace temporary stock hero photo with a real Francis job photo
-- [ ] Privacy policy added and linked before the quote form is connected
+- [ ] Privacy policy added and linked in the footer
+- [ ] FormSubmit activation for `marietta@` and `nashville@` completed and a live test lead received in each inbox
 - [ ] Google Search Console + sitemap submitted
 - [ ] Address and claims reviewed for accuracy in both TN and GA
